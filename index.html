@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ермишин Медиа — Реклама для кулинарного бизнеса</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ==========================================================================
+           1. БАЗОВЫЕ СТИЛИ
+           ========================================================================== */
+        :root {
+            --primary-color: #1A1A1A;
+            --secondary-color: #E53935;
+            --accent-color: #FFB300;
+            --bg-light: #F9F9F9;
+            --bg-dark: #121212;
+            --text-dark: #333333;
+            --text-light: #777777;
+            --white: #FFFFFF;
+            --shadow-sm: 0 4px 10px rgba(0,0,0,0.05);
+            --shadow-md: 0 10px 30px rgba(0,0,0,0.1);
+            --shadow-lg: 0 20px 40px rgba(0,0,0,0.15);
+            --transition: all 0.3s ease;
+            --border-radius: 12px;
+            --font-main: 'Montserrat', sans-serif;
+            --font-title: 'Playfair Display', serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4 { font-family: var(--font-title); font-weight: 700; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+        button { font-family: inherit; cursor: pointer; border: none; outline: none; }
+
+        /* Анимации */
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* ==========================================================================
+           2. ШАПКА
+           ========================================================================== */
+        .header {
+            position: fixed; top: 0; left: 0; width: 100%;
+            background: rgba(26, 26, 26, 0.98); backdrop-filter: blur(10px);
+            z-index: 1000; border-bottom: 2px solid var(--secondary-color);
+            transition: var(--transition);
+        }
+        .header-container {
+            max-width: 1300px; margin: 0 auto; padding: 1.5rem 2rem;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .logo { font-size: 1.8rem; color: var(--white); display: flex; align-items: center; gap: 0.5rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
+        .logo span { color: var(--secondary-color); }
+        
+        .nav-menu { display: flex; gap: 2.5rem; align-items: center; margin-top: 5px; }
+        .nav-link { 
+            color: var(--white); font-weight: 500; font-size: 1.15rem;
+            cursor: pointer; position: relative; padding-bottom: 8px;
+        }
+        .nav-link::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 3px; background: var(--secondary-color); transition: var(--transition); }
+        .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+        .nav-link:hover, .nav-link.active { color: var(--secondary-color); }
+        
+        .header-phone { 
+            color: var(--white); font-weight: 700; font-size: 1.2rem; display: flex; align-items: center; gap: 0.5rem;
+        }
+        .header-phone i { color: var(--secondary-color); }
+
+        /* ==========================================================================
+           3. ОБЩИЕ СЕКЦИИ
+           ========================================================================== */
+        .main-content { padding-top: 100px; min-height: 100vh; }
+        .page-section { display: none; animation: fadeInUp 0.6s ease forwards; }
+        .page-section.active { display: block; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 5rem 2rem; }
+        
+        .section-header { text-align: center; margin-bottom: 3.5rem; }
+        .section-header h2 { font-size: 2.8rem; color: var(--primary-color); margin-bottom: 1rem; }
+        .section-header p { color: var(--text-light); font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+        .section-header .line { width: 60px; height: 4px; background: var(--secondary-color); margin: 1rem auto 0; border-radius: 2px; }
+
+        /* Кнопки */
+        .btn-main {
+            background: var(--secondary-color); color: var(--white);
+            padding: 1rem 2.5rem; border-radius: 50px; font-weight: 700; font-size: 1.1rem;
+            transition: var(--transition); display: inline-flex; align-items: center; gap: 0.5rem;
+            box-shadow: 0 4px 15px rgba(229, 57, 53, 0.3);
+        }
+        .btn-main:hover { background: #C62828; transform: translateY(-3px); box-shadow: 0 8px 25px rgba(229, 57, 53, 0.5); }
+        .btn-outline {
+            background: transparent; color: var(--white); border: 2px solid var(--white);
+            padding: 1rem 2.5rem; border-radius: 50px; font-weight: 600; font-size: 1.1rem;
+            transition: var(--transition); display: inline-flex; align-items: center; gap: 0.5rem;
+        }
+        .btn-outline:hover { background: var(--white); color: var(--primary-color); transform: translateY(-3px); }
+
+        /* ==========================================================================
+           4. ГЛАВНАЯ (HERO)
+           ========================================================================== */
+        .hero {
+            height: calc(100vh - 100px); min-height: 600px;
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1920') center/cover no-repeat;
+            display: flex; justify-content: center; align-items: center; text-align: center; color: var(--white); padding: 2rem;
+        }
+        .hero-content { max-width: 800px; }
+        .hero-content h1 { font-size: 4rem; margin-bottom: 1.5rem; line-height: 1.2; }
+        .hero-content h1 span { color: var(--secondary-color); }
+        .hero-content p { font-size: 1.3rem; margin-bottom: 2.5rem; color: #DDD; }
+        .hero-buttons { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; }
+
+        /* ==========================================================================
+           5. УСЛУГИ
+           ========================================================================== */
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .service-card {
+            background: var(--white); padding: 3rem 2rem; border-radius: var(--border-radius);
+            text-align: center; box-shadow: var(--shadow-sm); transition: var(--transition);
+            border-top: 5px solid transparent;
+        }
+        .service-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-md); border-top-color: var(--secondary-color); }
+        .service-icon {
+            width: 80px; height: 80px; background: var(--bg-light); border-radius: 50%;
+            display: flex; justify-content: center; align-items: center; margin: 0 auto 1.5rem;
+            color: var(--secondary-color); font-size: 2rem; transition: var(--transition);
+        }
+        .service-card:hover .service-icon { background: var(--secondary-color); color: var(--white); }
+        .service-card h3 { font-size: 1.5rem; margin-bottom: 1rem; color: var(--primary-color); }
+        .service-card p { color: var(--text-light); font-size: 1rem; }
+
+        /* ==========================================================================
+           6. ЦЕНЫ
+           ========================================================================== */
+        .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; align-items: center; }
+        .pricing-card {
+            background: var(--white); padding: 3rem 2rem; border-radius: var(--border-radius);
+            text-align: center; box-shadow: var(--shadow-sm); transition: var(--transition); position: relative;
+        }
+        .pricing-card.featured { border: 2px solid var(--secondary-color); transform: scale(1.05); box-shadow: var(--shadow-md); }
+        .pricing-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-md); }
+        .pricing-card.featured:hover { transform: scale(1.05) translateY(-10px); }
+        .pricing-badge { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); background: var(--secondary-color); color: var(--white); padding: 0.3rem 1.2rem; border-radius: 50px; font-weight: 700; font-size: 0.8rem; }
+        .pricing-title { font-size: 1.5rem; margin-bottom: 1rem; color: var(--primary-color); }
+        .pricing-price { font-size: 3rem; font-weight: 800; color: var(--primary-color); margin-bottom: 1.5rem; }
+        .pricing-price span { font-size: 1rem; font-weight: 400; color: var(--text-light); }
+        .pricing-features { margin-bottom: 2rem; text-align: left; }
+        .pricing-features li { margin-bottom: 1rem; color: var(--text-dark); display: flex; align-items: center; gap: 0.8rem; }
+        .pricing-features i { color: var(--secondary-color); }
+        .btn-price { width: 100%; padding: 1rem; background: var(--bg-light); color: var(--primary-color); border-radius: 50px; font-weight: 700; transition: var(--transition); }
+        .btn-price:hover, .pricing-card.featured .btn-price { background: var(--secondary-color); color: var(--white); }
+
+        /* ==========================================================================
+           7. ОБО МНЕ
+           ========================================================================== */
+        .about-grid { display: flex; gap: 4rem; align-items: center; }
+        .about-img { flex: 1; border-radius: var(--border-radius); overflow: hidden; box-shadow: var(--shadow-lg); }
+        .about-text { flex: 1; }
+        .about-text h2 { font-size: 2.8rem; margin-bottom: 1.5rem; color: var(--primary-color); }
+        .about-text p { font-size: 1.1rem; color: var(--text-light); margin-bottom: 1.5rem; line-height: 1.8; }
+        
+        /* Стиль для кнопки MAX */
+        .max-link { 
+            display: inline-flex; align-items: center; gap: 0.5rem; 
+            background: var(--secondary-color); color: var(--white);
+            padding: 0.8rem 1.5rem; border-radius: 50px; font-weight: 700; font-size: 1rem;
+            transition: var(--transition); margin-top: 1rem;
+        }
+        .max-link:hover { background: #C62828; transform: translateY(-3px); }
+
+        /* ==========================================================================
+           8. КОНТАКТЫ
+           ========================================================================== */
+        .contact-wrapper { display: flex; gap: 4rem; background: var(--white); padding: 4rem; border-radius: var(--border-radius); box-shadow: var(--shadow-md); }
+        .contact-info { flex: 1; }
+        .contact-info h3 { font-size: 2rem; margin-bottom: 1.5rem; color: var(--primary-color); }
+        .contact-info p { color: var(--text-light); margin-bottom: 2rem; }
+        .contact-item { display: flex; align-items: center; gap: 1.5rem; margin-bottom: 1.5rem; }
+        .contact-icon { width: 50px; height: 50px; background: var(--bg-light); border-radius: 50%; display: flex; justify-content: center; align-items: center; color: var(--secondary-color); font-size: 1.2rem; }
+        .contact-text h4 { font-size: 1.1rem; margin-bottom: 0.2rem; color: var(--text-dark); }
+        .contact-text a, .contact-text p { color: var(--secondary-color); font-weight: 600; text-decoration: none; font-size: 1rem; }
+        
+        .contact-form { flex: 1; background: var(--bg-light); padding: 2rem; border-radius: var(--border-radius); }
+        .contact-form h4 { font-size: 1.5rem; margin-bottom: 1.5rem; text-align: center; }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-control { width: 100%; padding: 1rem; border: 1px solid #DDD; border-radius: 8px; font-family: inherit; font-size: 1rem; }
+        .form-control:focus { outline: none; border-color: var(--secondary-color); }
+        .submit-btn { width: 100%; padding: 1rem; background: var(--primary-color); color: var(--white); border-radius: 8px; font-weight: 700; font-size: 1rem; transition: var(--transition); }
+        .submit-btn:hover { background: var(--secondary-color); }
+
+        /* ==========================================================================
+           9. ПОДВАЛ
+           ========================================================================== */
+        .footer { background: var(--primary-color); color: var(--white); padding: 4rem 2rem 2rem; text-align: center; }
+        .footer p { color: rgba(255,255,255,0.6); margin-bottom: 1rem; }
+        .footer-phone { font-size: 1.5rem; color: var(--secondary-color); font-weight: 700; }
+
+        /* ==========================================================================
+           10. АДАПТИВНОСТЬ
+           ========================================================================== */
+        @media (max-width: 992px) {
+            .hero-content h1 { font-size: 3rem; }
+            .about-grid, .contact-wrapper { flex-direction: column; gap: 2rem; }
+            .pricing-card.featured { transform: scale(1); }
+            .pricing-card.featured:hover { transform: translateY(-10px); }
+            .header-container { padding: 1rem; }
+            .nav-menu { gap: 1.5rem; }
+        }
+        @media (max-width: 768px) {
+            .header-container { flex-direction: column; gap: 1rem; }
+            .nav-menu { gap: 1rem; flex-wrap: wrap; justify-content: center; margin-top: 10px; }
+            .nav-link { font-size: 1rem; }
+            .hero-content h1 { font-size: 2.2rem; }
+            .contact-wrapper { padding: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ШАПКА -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">Ермишин<span>Медиа</span></div>
+            <nav class="nav-menu">
+                <a class="nav-link active" onclick="showPage('home')" id="nav-home">Главная</a>
+                <a class="nav-link" onclick="showPage('services')" id="nav-services">Услуги</a>
+                <a class="nav-link" onclick="showPage('prices')" id="nav-prices">Цены</a>
+                <a class="nav-link" onclick="showPage('about')" id="nav-about">Обо мне</a>
+                <a class="nav-link" onclick="showPage('contacts')" id="nav-contacts">Контакты</a>
+            </nav>
+            <a href="tel:+79200155954" class="header-phone"><i class="fas fa-phone-alt"></i> +7 (920) 015-59-54</a>
+        </div>
+    </header>
+
+    <div class="main-content">
+
+        <!-- СТРАНИЦА 1: ГЛАВНАЯ -->
+        <div id="home" class="page-section active">
+            <section class="hero">
+                <div class="hero-content">
+                    <h1>Реклама, которая <span>продает</span></h1>
+                    <p>Помогаю ресторанам, кафе и кулинарным брендам находить своих клиентов. Настройка таргета, создание контента и продвижение в социальных сетях.</p>
+                    <div class="hero-buttons">
+                        <button class="btn-main" onclick="showPage('contacts')">Обсудить проект <i class="fas fa-paper-plane"></i></button>
+                        <button class="btn-outline" onclick="showPage('services')">Мои услуги</button>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="container">
+                <div class="section-header">
+                    <h2>Почему со мной выгодно работать</h2>
+                    <div class="line"></div>
+                </div>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-chart-line"></i></div>
+                        <h3>Оплата за результат</h3>
+                        <p>Вы платите за реальные заявки и звонки, а не просто за «показы» рекламы.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-utensils"></i></div>
+                        <h3>Знаю вашу нишу</h3>
+                        <p>Специализируюсь только на кулинарном бизнесе. Знаю, как визуал влияет на аппетит.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-bolt"></i></div>
+                        <h3>Быстрый запуск</h3>
+                        <p>Настраиваю рекламные кампании в течение 2-3 дней после согласования всех деталей.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- СТРАНИЦА 2: УСЛУГИ -->
+        <div id="services" class="page-section">
+            <section class="container">
+                <div class="section-header">
+                    <h2>Мои услуги</h2>
+                    <div class="line"></div>
+                    <p>Полный спектр digital-инструментов для вашего кулинарного бизнеса</p>
+                </div>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fab fa-vk"></i></div>
+                        <h3>Таргет ВКонтакте</h3>
+                        <p>Точный поиск вашей аудитории по интересам, геолокации и поведению. Привлекаю гостей в кафе и покупателей в интернет-магазины.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-bullhorn"></i></div>
+                        <h3>Реклама в Telegram</h3>
+                        <p>Закупка рекламы в кулинарных и городских каналах. Работаю только с проверенными пабликами с живой аудиторией.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-camera"></i></div>
+                        <h3>Контент для соцсетей</h3>
+                        <p>Помощь в создании «вкусных» фото и видео, которые повышают вовлеченность и продают ваши блюда.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <h3>Яндекс.Бизнес</h3>
+                        <p>Настройка и ведение карточек в Яндекс.Картах и 2ГИС. Сделаю так, чтобы вас находили местные жители.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- СТРАНИЦА 3: ЦЕНЫ -->
+        <div id="prices" class="page-section">
+            <section class="container">
+                <div class="section-header">
+                    <h2>Стоимость услуг</h2>
+                    <div class="line"></div>
+                    <p>Прозрачные цены, доступные для малого бизнеса</p>
+                </div>
+                <div class="pricing-grid">
+                    <div class="pricing-card">
+                        <h3 class="pricing-title">Тест-драйв</h3>
+                        <div class="pricing-price">1 500 ₽<span>/разово</span></div>
+                        <ul class="pricing-features">
+                            <li><i class="fas fa-check"></i> Настройка одного рекламного кабинета</li>
+                            <li><i class="fas fa-check"></i> Сбор аудитории</li>
+                            <li><i class="fas fa-check"></i> 3 рекламных объявления</li>
+                            <li><i class="fas fa-check"></i> Отчет через 7 дней</li>
+                        </ul>
+                        <button class="btn-price" onclick="showPage('contacts')">Заказать</button>
+                    </div>
+                    
+                    <div class="pricing-card featured">
+                        <div class="pricing-badge">Хит!</div>
+                        <h3 class="pricing-title">Бизнес-старт</h3>
+                        <div class="pricing-price">5 000 ₽<span>/мес</span></div>
+                        <ul class="pricing-features">
+                            <li><i class="fas fa-check"></i> Ведение 2 рекламных кампаний</li>
+                            <li><i class="fas fa-check"></i> Еженедельная оптимизация</li>
+                            <li><i class="fas fa-check"></i> Создание 5 креативов</li>
+                            <li><i class="fas fa-check"></i> Поддержка в мессенджерах</li>
+                        </ul>
+                        <button class="btn-price" onclick="showPage('contacts')">Заказать</button>
+                    </div>
+                    
+                    <div class="pricing-card">
+                        <h3 class="pricing-title">Максимум</h3>
+                        <div class="pricing-price">10 000 ₽<span>/мес</span></div>
+                        <ul class="pricing-features">
+                            <li><i class="fas fa-check"></i> Полное ведение digital-маркетинга</li>
+                            <li><i class="fas fa-check"></i> Таргет ВК + Реклама в TG</li>
+                            <li><i class="fas fa-check"></i> Настройка карт (Яндекс/2ГИС)</li>
+                            <li><i class="fas fa-check"></i> Личный менеджер 24/7</li>
+                        </ul>
+                        <button class="btn-price" onclick="showPage('contacts')">Заказать</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- СТРАНИЦА 4: ОБО МНЕ (ОБНОВЛЕНО) -->
+        <div id="about" class="page-section">
+            <section class="container">
+                <div class="about-grid">
+                    <div class="about-img">
+                        <img src="https://images.unsplash.com/photo-1556157382-97eda2d62296?w=600" alt="Михаил Ермишин">
+                    </div>
+                    <div class="about-text">
+                        <h2>Привет, меня зовут Михаил!</h2>
+                        <!-- ВОД ТЕКСТ, КОТОРЫЙ ТЫ МОЖЕШЬ МЕНЯТЬ -->
+                        <p>Мне 13 лет, и я увлечен маркетингом и рекламой. Несмотря на юный возраст, я уже помогаю кулинарным проектам находить свою аудиторию.</p>
+                        <p>Я быстро учусь, всегда на связи и предлагаю доступные цены для начинающих брендов и малого бизнеса. Моя цель — сделать так, чтобы о вашем кафе или ресторане узнали.</p>
+                        <p>Вы всегда можете написать мне напрямую в мессенджере.</p>
+                        
+                        <!-- ССЫЛКА НА MAX (ЗАМЕНИ "ТВОЯ_ССЫЛКА" НА РЕАЛЬНУЮ) -->
+                        <a href="https://max.ru/u/ТВОЯ_ССЫЛКА" target="_blank" class="max-link">
+                            <i class="fas fa-comment-dots"></i> Написать мне в MAX
+                        </a>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- СТРАНИЦА 5: КОНТАКТЫ (ОБНОВЛЕНО) -->
+        <div id="contacts" class="page-section">
+            <section class="container">
+                <div class="section-header">
+                    <h2>Свяжитесь со мной</h2>
+                    <div class="line"></div>
+                    <p>Оставьте заявку, и я свяжусь с вами в течение часа для обсуждения деталей</p>
+                </div>
+
+                <div class="contact-wrapper">
+                    <div class="contact-info">
+                        <h3>Контактные данные</h3>
+                        <p>Готов обсудить ваш проект, ответить на вопросы и предложить лучшие варианты продвижения.</p>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+                            <div class="contact-text">
+                                <h4>Телефон (WhatsApp/Telegram)</h4>
+                                <a href="tel:+79200155954">+7 (920) 015-59-54</a>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                            <div class="contact-text">
+                                <h4>Email</h4>
+                                <a href="mailto:hello@ermishin.media">hello@ermishin.media</a>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fas fa-comment-dots"></i></div>
+                            <div class="contact-text">
+                                <h4>Макс</h4>
+                                <!-- ССЫЛКА НА MAX В КОНТАКТАХ -->
+                                <a href="https://max.ru/u/ТВОЯ_ССЫЛКА" target="_blank">Написать в MAX</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-form">
+                        <h4>Оставить заявку</h4>
+                        <form onsubmit="event.preventDefault(); alert('Спасибо, Михаил получил вашу заявку! Он свяжется с вами в ближайшее время.'); this.reset();">
+                            <div class="form-group">
+                                <input type="text" class="form-control" placeholder="Ваше имя" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="tel" class="form-control" placeholder="Ваш телефон" required>
+                            </div>
+                            <div class="form-group">
+                                <select class="form-control" required>
+                                    <option value="" disabled selected>Выберите услугу</option>
+                                    <option value="target">Таргет ВКонтакте</option>
+                                    <option value="tg">Реклама в Telegram</option>
+                                    <option value="maps">Яндекс.Карты / 2ГИС</option>
+                                    <option value="full">Полное продвижение</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <textarea class="form-control" rows="3" placeholder="Кратко о вашем проекте"></textarea>
+                            </div>
+                            <button type="submit" class="submit-btn">Отправить заявку</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    </div>
+
+    <!-- ПОДВАЛ -->
+    <footer class="footer">
+        <p>&copy; 2024 Агентство "Ермишин Медиа". Все права защищены.</p>
+        <a href="tel:+79200155954" class="footer-phone">📞 +7 (920) 015-59-54</a>
+    </footer>
+
+    <!-- СКРИПТ ДЛЯ ПЕРЕКЛЮЧЕНИЯ ВКЛАДОК -->
+    <script>
+        function showPage(pageId) {
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            document.getElementById('nav-' + pageId).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
